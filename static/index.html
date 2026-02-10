@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPEG to 3D GLTF Converter</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="title">JPEG to 3D GLTF Converter</h1>
+                <p class="subtitle">Transform your images into 3D models</p>
+            </div>
+
+            <form id="uploadForm" class="upload-section">
+                <!-- Drag and Drop Area -->
+                <div id="dropZone" class="drop-zone">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="drop-text">Drag and drop your JPEG here or click below</p>
+                    </div>
+                </div>
+
+                <!-- Hidden File Input -->
+                <input type="file" id="fileInput" name="image" accept=".jpg,.jpeg" style="display: none;">
+
+                <!-- Choose File Button -->
+                <button type="button" id="chooseBtn" class="btn btn-secondary">
+                    Choose JPEG
+                </button>
+
+                <!-- Image Preview -->
+                <div id="previewContainer" class="preview-container" style="display: none;">
+                    <label class="preview-label">Preview:</label>
+                    <img id="previewImage" class="preview-image" alt="Image preview">
+                    <button type="button" id="clearBtn" class="btn-clear">✕</button>
+                </div>
+
+                <!-- Convert Button -->
+                <button type="submit" id="convertBtn" class="btn btn-primary" disabled>
+                    Convert to 3D GLTF
+                </button>
+            </form>
+
+            <!-- Status Area -->
+            <div id="statusContainer" class="status-container" style="display: none;">
+                <div id="loadingSpinner" class="spinner" style="display: none;">
+                    <div class="spinner-ring"></div>
+                    <p>Converting your image to 3D...</p>
+                </div>
+
+                <div id="successMessage" class="message message-success" style="display: none;">
+                    <svg class="message-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <div>
+                        <p class="message-title">Conversion Successful!</p>
+                        <p class="message-text">Your 3D GLTF model is ready to download.</p>
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="message message-error" style="display: none;">
+                    <svg class="message-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <div>
+                        <p class="message-title">Conversion Failed</p>
+                        <p id="errorText" class="message-text"></p>
+                    </div>
+                </div>
+
+                <!-- Download Link -->
+                <div id="downloadContainer" style="display: none;">
+                    <a id="downloadLink" href="#" class="btn btn-success" download="model.gltf">
+                        ⬇ Download GLTF Model
+                    </a>
+                </div>
+
+                <!-- Reset Button -->
+                <button type="button" id="resetBtn" class="btn btn-secondary" style="display: none;">
+                    Convert Another Image
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
